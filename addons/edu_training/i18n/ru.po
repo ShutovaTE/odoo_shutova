@@ -1,0 +1,490 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* edu_training
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 00:00+0000\n"
+"PO-Revision-Date: 2026-12-21 00:00+0000\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#. module: edu_training
+#: model:ir.module.module,shortdesc:edu_training.module_meta_information
+msgid "Обучение сотрудников"
+msgstr "Обучение сотрудников"
+
+#. module: edu_training
+#: model:ir.module.module,summary:edu_training.module_meta_information
+msgid "Курсы обучения, записи сотрудников и результаты"
+msgstr "Курсы обучения, записи сотрудников и результаты"
+
+#. module: edu_training
+#: model:ir.ui.menu,name:edu_training.menu_training_root
+msgid "Employee Training"
+msgstr "Обучение сотрудников"
+
+#. module: edu_training
+#: model:ir.ui.menu,name:edu_training.menu_training_courses
+#: model:ir.actions.act_window,name:edu_training.action_courses
+msgid "Courses"
+msgstr "Курсы"
+
+#. module: edu_training
+#: model:ir.ui.menu,name:edu_training.menu_training_enrollments
+#: model:ir.actions.act_window,name:edu_training.action_enrollments
+msgid "Enrollments"
+msgstr "Записи на курсы"
+
+#. module: edu_training
+#: model:ir.model,name:edu_training.model_edu_training_course
+msgid "Training Course"
+msgstr "Курс обучения"
+
+#. module: edu_training
+#: model:ir.model,name:edu_training.model_edu_training_enrollment
+msgid "Training Enrollment"
+msgstr "Запись на курс"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__name
+msgid "Course Name"
+msgstr "Название курса"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__description
+msgid "Description"
+msgstr "Описание"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__start_date
+msgid "Start Date"
+msgstr "Дата начала"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__end_date
+msgid "End Date"
+msgstr "Дата окончания"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__max_participants
+msgid "Max Participants"
+msgstr "Макс. участников"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__trainer_id
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__trainer_id
+msgid "Trainer"
+msgstr "Тренер"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__state
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__state
+msgid "Status"
+msgstr "Статус"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__enrollment_ids
+msgid "Enrollments"
+msgstr "Записи"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__enrollment_count
+msgid "Enrolled"
+msgstr "Записано"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__available_seats
+msgid "Available Seats"
+msgstr "Свободных мест"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__average_score
+msgid "Average Score"
+msgstr "Средний балл"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_course__active
+msgid "Active"
+msgstr "Активно"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_course__state__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_course__state__open
+msgid "Open for Registration"
+msgstr "Открыт для записи"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_course__state__ongoing
+msgid "Ongoing"
+msgstr "Идёт"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_course__state__closed
+msgid "Closed"
+msgstr "Закрыт"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__course_id
+msgid "Course"
+msgstr "Курс"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__employee_id
+msgid "Employee"
+msgstr "Сотрудник"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__score
+msgid "Score"
+msgstr "Оценка"
+
+#. module: edu_training
+#: model:ir.model.fields,help:edu_training.field_edu_training_enrollment__score
+msgid "Score from 0 to 100"
+msgstr "Оценка от 0 до 100"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__result
+msgid "Result"
+msgstr "Результат"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__notes
+msgid "Notes"
+msgstr "Заметки"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__registration_date
+msgid "Registration Date"
+msgstr "Дата записи"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__completion_date
+msgid "Completion Date"
+msgstr "Дата завершения"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__display_name
+msgid "Display Name"
+msgstr "Отображаемое имя"
+
+#. module: edu_training
+#: model:ir.model.fields,field_description:edu_training.field_edu_training_enrollment__course_state
+msgid "Course Status"
+msgstr "Статус курса"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__state__registered
+msgid "Registered"
+msgstr "Записан"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__state__confirmed
+msgid "Confirmed"
+msgstr "Подтверждён"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__state__in_progress
+msgid "In Progress"
+msgstr "В процессе"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__state__completed
+msgid "Completed"
+msgstr "Завершён"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__state__cancelled
+msgid "Cancelled"
+msgstr "Отменён"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__result__pass
+msgid "Pass"
+msgstr "Сдал"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__result__fail
+msgid "Fail"
+msgstr "Не сдал"
+
+#. module: edu_training
+#: model:ir.model.fields.selection,name:edu_training.selection__edu_training_enrollment__result__pending
+msgid "Pending"
+msgstr "Ожидает"
+
+#. module: edu_training
+#: model:res.groups,name:edu_training.group_training_employee
+msgid "Training Employee"
+msgstr "Сотрудник (обучение)"
+
+#. module: edu_training
+#: model:res.groups,name:edu_training.group_training_trainer
+msgid "Training Trainer"
+msgstr "Тренер"
+
+#. module: edu_training
+#: model:res.groups,name:edu_training.group_training_manager
+msgid "Training Manager"
+msgstr "Менеджер обучения"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_course_form
+msgid "Open Registration"
+msgstr "Открыть запись"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_course_form
+msgid "Start Course"
+msgstr "Начать курс"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_course_form
+msgid "Close Course"
+msgstr "Закрыть курс"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_course_form
+msgid "Reopen"
+msgstr "Открыть снова"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_form
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_form
+msgid "Start"
+msgstr "Начать"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_form
+msgid "Complete"
+msgstr "Завершить"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_form
+msgid "Cancel"
+msgstr "Отменить"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_course_search
+msgid "My Courses"
+msgstr "Мои курсы"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_search
+msgid "My Enrollments"
+msgstr "Мои записи"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_search
+msgid "My Training (as Trainer)"
+msgstr "Моё обучение (как тренер)"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_search
+msgid "Passed"
+msgstr "Сдано"
+
+#. module: edu_training
+#: model_terms:ir.ui.view,arch_db:edu_training.view_enrollment_search
+msgid "Failed"
+msgstr "Не сдано"
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "End date must be on or after the start date."
+msgstr "Дата окончания должна быть не раньше даты начала."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Max participants must be at least 1."
+msgstr "Максимум участников должен быть не меньше 1."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only a user with the Trainer or Training Manager role can be assigned as trainer."
+msgstr "Тренером можно назначить только пользователя с ролью «Тренер» или «Менеджер обучения»."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only trainers and managers can modify courses."
+msgstr "Только тренеры и менеджеры могут изменять курсы."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "You can only edit your own courses. This course is taught by another trainer."
+msgstr "Вы можете редактировать только свои курсы. Этот курс ведёт другой тренер."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only trainers and managers can create courses."
+msgstr "Только тренеры и менеджеры могут создавать курсы."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only a manager can assign another trainer to the course."
+msgstr "Только менеджер может назначить другого тренера на курс."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only a draft course can be opened for registration."
+msgstr "Открыть для записи можно только курс в статусе «Черновик»."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Assign a trainer before opening registration."
+msgstr "Назначьте тренера перед открытием записи."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only a course open for registration can be started."
+msgstr "Начать можно только курс в статусе «Открыт для записи»."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only an open or ongoing course can be closed."
+msgstr "Закрыть можно только открытый или идущий курс."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only a manager can reopen a course."
+msgstr "Только менеджер может повторно открыть курс."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/course.py:0
+msgid "Only a closed course can be reopened."
+msgstr "Повторно открыть можно только закрытый курс."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Score must be between 0 and 100."
+msgstr "Оценка должна быть от 0 до 100."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "This employee is already enrolled in this course."
+msgstr "Этот сотрудник уже записан на данный курс."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "A trainer cannot enroll in a course they teach. You can enroll in courses taught by other trainers."
+msgstr "Тренер не может записаться на курс, который сам ведёт. Можно записаться на курсы других тренеров."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "You do not have permission to manage enrollments."
+msgstr "Недостаточно прав для управления записями."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "You can only manage enrollments for courses you teach. This course is taught by another trainer."
+msgstr "Вы можете управлять записями только на курсах, которые ведёте сами. Этот курс ведёт другой тренер."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Enrollment is only allowed for courses open for registration."
+msgstr "Запись возможна только на курсы со статусом «Открыт для записи»."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "No available seats left for this course."
+msgstr "На этом курсе не осталось свободных мест."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "A trainer cannot enroll in a course they teach."
+msgstr "Тренер не может записаться на курс, который сам ведёт."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "The employee cannot be changed after enrollment."
+msgstr "Сотрудника после записи менять нельзя."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Employees can only cancel their enrollment or edit notes."
+msgstr "Сотрудник может только отменить свою запись или изменить заметки."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "You can only modify your own enrollments."
+msgstr "Можно изменять только свои записи."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Employees can only cancel an enrollment."
+msgstr "Сотрудник может только отменить запись."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "You can only cancel enrollments that are Registered or Confirmed."
+msgstr "Отменить можно только запись в статусе «Записан» или «Подтверждён»."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Invalid state transition: %(from)s → %(to)s."
+msgstr "Недопустимый переход: %(from)s → %(to)s."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Only the course trainer or a manager can confirm, start or complete an enrollment."
+msgstr "Подтверждать, начинать и завершать запись может только тренер этого курса или менеджер."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "A score is required to complete the enrollment."
+msgstr "Чтобы завершить запись, нужно выставить оценку."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "Please set a score first."
+msgstr "Сначала выставьте оценку."
+
+#. module: edu_training
+#. odoo-python
+#: code:addons/edu_training/models/enrollment.py:0
+msgid "You do not have permission to cancel this enrollment."
+msgstr "Недостаточно прав для отмены этой записи."

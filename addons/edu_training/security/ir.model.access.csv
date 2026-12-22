@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_course_employee,course.employee,model_edu_training_course,group_training_employee,1,0,0,0
+access_course_trainer,course.trainer,model_edu_training_course,group_training_trainer,1,1,1,0
+access_course_manager,course.manager,model_edu_training_course,group_training_manager,1,1,1,1
+access_enrollment_employee,enrollment.employee,model_edu_training_enrollment,group_training_employee,1,1,1,0
+access_enrollment_trainer,enrollment.trainer,model_edu_training_enrollment,group_training_trainer,1,1,1,0
+access_enrollment_manager,enrollment.manager,model_edu_training_enrollment,group_training_manager,1,1,1,1

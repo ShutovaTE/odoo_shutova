@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    ports: 
+    - "5432:5432"
+    volumes: [ "db-data:/var/lib/postgresql/data" ]
+  web:
+    image: odoo:18
+    depends_on: [ db ]
+    ports: [ "8069:8069" ]
+    environment: { HOST: db, USER: odoo, PASSWORD: odoo }
+    volumes: [ "odoo-data:/var/lib/odoo", "./addons:/mnt/extra-addons", "./config/odoo.conf:/etc/odoo/odoo.conf" ]
+volumes: { db-data: , odoo-data: }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="course_python_basics" model="edu.training.course">
+        <field name="name">Основы Python для разработчиков</field>
+        <field name="description">Введение в язык программирования Python для начинающих.</field>
+        <field name="start_date">2026-02-01</field>
+        <field name="end_date">2026-02-28</field>
+        <field name="max_participants">25</field>
+        <field name="state">open</field>
+    </record>
+    <record id="course_odoo_dev" model="edu.training.course">
+        <field name="name">Разработка модулей Odoo</field>
+        <field name="description">Как создавать собственные модули для Odoo 18.</field>
+        <field name="start_date">2026-03-01</field>
+        <field name="end_date">2026-03-31</field>
+        <field name="max_participants">15</field>
+        <field name="state">open</field>
+    </record>
+    <record id="course_soft_skills" model="edu.training.course">
+        <field name="name">Soft Skills и коммуникации</field>
+        <field name="description">Навыки презентаций и межличностного общения.</field>
+        <field name="start_date">2026-04-01</field>
+        <field name="end_date">2026-04-15</field>
+        <field name="max_participants">30</field>
+        <field name="state">draft</field>
+    </record>
+    <record id="course_security" model="edu.training.course">
+        <field name="name">Основы информационной безопасности</field>
+        <field name="description">Базовые практики ИБ для всех сотрудников.</field>
+        <field name="start_date">2026-01-15</field>
+        <field name="end_date">2026-01-31</field>
+        <field name="max_participants">50</field>
+        <field name="state">closed</field>
+    </record>
+</odoo>

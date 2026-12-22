@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Список записей -->
+    <record id="view_enrollment_list" model="ir.ui.view">
+        <field name="name">edu.training.enrollment.list</field>
+        <field name="model">edu.training.enrollment</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancelled'"
+                  decoration-success="result == 'pass'"
+                  decoration-danger="result == 'fail'"
+                  decoration-info="state == 'registered'">
+                <field name="course_id"/>
+                <field name="employee_id"/>
+                <field name="trainer_id"/>
+                <field name="state"/>
+                <field name="score"/>
+                <field name="result"/>
+                <field name="registration_date"/>
+                <field name="completion_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Форма записи -->
+    <record id="view_enrollment_form" model="ir.ui.view">
+        <field name="name">edu.training.enrollment.form</field>
+        <field name="model">edu.training.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="Запись на курс">
+                <header>
+                    <button name="action_confirm" type="object" string="Подтвердить"
+                            groups="edu_training.group_training_trainer,edu_training.group_training_manager"
+                            invisible="state != 'registered'"/>
+                    <button name="action_start" type="object" string="Начать"
+                            groups="edu_training.group_training_trainer,edu_training.group_training_manager"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_complete" type="object" string="Завершить"
+                            groups="edu_training.group_training_trainer,edu_training.group_training_manager"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Отменить"
+                            invisible="state not in ('registered', 'confirmed', 'in_progress')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="registered,confirmed,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="course_id"/>
+                            <field name="employee_id" readonly="id"/>
+                            <field name="trainer_id"/>
+                        </group>
+                        <group>
+                            <field name="score"/>
+                            <field name="result"/>
+                            <field name="registration_date"/>
+                            <field name="completion_date"/>
+                            <field name="course_state"/>
+                        </group>
+                    </group>
+                    <group string="Заметки">
+                        <field name="notes" nolabel="1" placeholder="Дополнительные заметки..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Канбан записей -->
+    <record id="view_enrollment_kanban" model="ir.ui.view">
+        <field name="name">edu.training.enrollment.kanban</field>
+        <field name="model">edu.training.enrollment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    quick_create="false" group_create="false">
+                <field name="course_id"/>
+                <field name="employee_id"/>
+                <field name="score"/>
+                <field name="result"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="course_id" class="fw-bold"/>
+                        <div><field name="employee_id"/></div>
+                        <div t-if="record.score.raw_value">
+                            Оценка: <field name="score"/> (<field name="result"/>)
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Поиск записей -->
+    <record id="view_enrollment_search" model="ir.ui.view">
+        <field name="name">edu.training.enrollment.search</field>
+        <field name="model">edu.training.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="course_id"/>
+                <field name="employee_id"/>
+                <field name="trainer_id"/>
+                <filter name="my_enrollments" string="Мои записи"
+                        domain="[('employee_id', '=', uid)]"/>
+                <filter name="my_training" string="Мои курсы (как тренер)"
+                        domain="[('trainer_id', '=', uid)]"/>
+                <filter name="completed" string="Завершённые"
+                        domain="[('state', '=', 'completed')]"/>
+                <filter name="passed" string="Сдано"
+                        domain="[('result', '=', 'pass')]"/>
+                <filter name="failed" string="Не сдано"
+                        domain="[('result', '=', 'fail')]"/>
+                <group>
+                    <filter name="group_state" string="Статус"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_course" string="Курс"
+                            context="{'group_by': 'course_id'}"/>
+                    <filter name="group_result" string="Результат"
+                            context="{'group_by': 'result'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Действие: Записи -->
+    <record id="action_enrollments" model="ir.actions.act_window">
+        <field name="name">Записи на курсы</field>
+        <field name="res_model">edu.training.enrollment</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_enrollment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Пока нет записей на курсы
+            </p>
+        </field>
+    </record>
+</odoo>

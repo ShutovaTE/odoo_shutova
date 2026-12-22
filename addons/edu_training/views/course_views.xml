@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Список курсов -->
+    <record id="view_course_list" model="ir.ui.view">
+        <field name="name">edu.training.course.list</field>
+        <field name="model">edu.training.course</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'closed'"
+                  decoration-info="state == 'draft'"
+                  decoration-success="state == 'open'"
+                  decoration-warning="state == 'ongoing'">
+                <field name="name"/>
+                <field name="trainer_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="enrollment_count"/>
+                <field name="available_seats"/>
+                <field name="max_participants"/>
+                <field name="average_score"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Форма курса -->
+    <record id="view_course_form" model="ir.ui.view">
+        <field name="name">edu.training.course.form</field>
+        <field name="model">edu.training.course</field>
+        <field name="arch" type="xml">
+            <form string="Курс обучения">
+                <header>
+                    <button name="action_open" type="object" string="Открыть запись"
+                            groups="edu_training.group_training_trainer,edu_training.group_training_manager"
+                            invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Начать курс"
+                            groups="edu_training.group_training_trainer,edu_training.group_training_manager"
+                            invisible="state != 'open'"/>
+                    <button name="action_close" type="object" string="Закрыть курс"
+                            groups="edu_training.group_training_trainer,edu_training.group_training_manager"
+                            invisible="state not in ('open', 'ongoing')"/>
+                    <button name="action_reopen" type="object" string="Открыть снова"
+                            groups="edu_training.group_training_manager"
+                            invisible="state != 'closed'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,open,ongoing,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Название курса"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="trainer_id"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group>
+                            <field name="max_participants"/>
+                            <field name="enrollment_count"/>
+                            <field name="available_seats"/>
+                            <field name="average_score"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Описание">
+                        <field name="description" nolabel="1" placeholder="Описание курса..."/>
+                    </group>
+                    <notebook>
+                        <page string="Записи" name="enrollments">
+                            <field name="enrollment_ids">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="state"/>
+                                    <field name="score"/>
+                                    <field name="result"/>
+                                    <field name="registration_date"/>
+                                    <field name="completion_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Канбан курсов -->
+    <record id="view_course_kanban" model="ir.ui.view">
+        <field name="name">edu.training.course.kanban</field>
+        <field name="model">edu.training.course</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="false"
+                    quick_create="false" group_create="false">
+                <field name="name"/>
+                <field name="trainer_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="enrollment_count"/>
+                <field name="available_seats"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <div>Тренер: <field name="trainer_id"/></div>
+                        <div>
+                            <field name="start_date"/> — <field name="end_date"/>
+                        </div>
+                        <div>
+                            Записано: <field name="enrollment_count"/>
+                            / Свободно: <field name="available_seats"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Поиск курсов -->
+    <record id="view_course_search" model="ir.ui.view">
+        <field name="name">edu.training.course.search</field>
+        <field name="model">edu.training.course</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="trainer_id"/>
+                <filter name="open" string="Открыт для записи"
+                        domain="[('state', '=', 'open')]"/>
+                <filter name="ongoing" string="Идёт"
+                        domain="[('state', '=', 'ongoing')]"/>
+                <filter name="my_courses" string="Мои курсы"
+                        domain="[('trainer_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Статус"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_trainer" string="Тренер"
+                            context="{'group_by': 'trainer_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Действие: Курсы -->
+    <record id="action_courses" model="ir.actions.act_window">
+        <field name="name">Курсы</field>
+        <field name="res_model">edu.training.course</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_course_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Создайте первый курс обучения
+            </p>
+        </field>
+    </record>
+</odoo>

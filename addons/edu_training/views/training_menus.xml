@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_training_root"
+              name="Обучение сотрудников"
+              groups="group_training_employee,group_training_trainer,group_training_manager"
+              sequence="15"/>
+
+    <menuitem id="menu_training_courses"
+              name="Курсы"
+              parent="menu_training_root"
+              action="action_courses"
+              sequence="10"/>
+
+    <menuitem id="menu_training_enrollments"
+              name="Записи на курсы"
+              parent="menu_training_root"
+              action="action_enrollments"
+              sequence="20"/>
+</odoo>

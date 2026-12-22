@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Группы -->
+    <record id="group_training_employee" model="res.groups">
+        <field name="name">Сотрудник (обучение)</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+    <record id="group_training_trainer" model="res.groups">
+        <field name="name">Тренер</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('group_training_employee'))]"/>
+    </record>
+    <record id="group_training_manager" model="res.groups">
+        <field name="name">Менеджер обучения</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="implied_ids" eval="[(4, ref('group_training_trainer'))]"/>
+    </record>
+
+    <!-- Правила доступа к курсам -->
+    <record id="rule_course_employee" model="ir.rule">
+        <field name="name">Курсы: сотрудники видят открытые/идущие/закрытые</field>
+        <field name="model_id" ref="model_edu_training_course"/>
+        <field name="domain_force">[('state', 'in', ['open', 'ongoing', 'closed'])]</field>
+        <field name="groups" eval="[(4, ref('group_training_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_course_trainer" model="ir.rule">
+        <field name="name">Курсы: тренеры видят свои</field>
+        <field name="model_id" ref="model_edu_training_course"/>
+        <field name="domain_force">['|', ('trainer_id', '=', user.id), ('trainer_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_training_trainer'))]"/>
+    </record>
+    <record id="rule_course_manager" model="ir.rule">
+        <field name="name">Курсы: менеджеры видят все</field>
+        <field name="model_id" ref="model_edu_training_course"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_training_manager'))]"/>
+    </record>
+
+    <!-- Правила доступа к записям -->
+    <record id="rule_enrollment_employee" model="ir.rule">
+        <field name="name">Записи: только свои</field>
+        <field name="model_id" ref="model_edu_training_enrollment"/>
+        <field name="domain_force">[('employee_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_training_employee'))]"/>
+    </record>
+    <record id="rule_enrollment_trainer" model="ir.rule">
+        <field name="name">Записи: курсы тренера</field>
+        <field name="model_id" ref="model_edu_training_enrollment"/>
+        <field name="domain_force">[('course_id.trainer_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_training_trainer'))]"/>
+    </record>
+    <record id="rule_enrollment_manager" model="ir.rule">
+        <field name="name">Записи: менеджеры видят все</field>
+        <field name="model_id" ref="model_edu_training_enrollment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_training_manager'))]"/>
+    </record>
+</odoo>
